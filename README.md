@@ -51,3 +51,7 @@ AllTheSpecs.exe --report bao-cao.txt
 - [DiskInfoToolkit](https://github.com/Blacktempel/DiskInfoToolkit), [RAMSPDToolkit](https://github.com/Blacktempel/RAMSPDToolkit), [BlackSharp](https://github.com/Blacktempel/BlackSharp) (MPL-2.0)
 - [HidSharp](https://software.seekye.com/hidsharp)
 - [.NET](https://dot.net) và System.Management (MIT)
+
+## Giấy phép
+
+[MIT](LICENSE). Các thư viện ở trên giữ giấy phép riêng của chúng.

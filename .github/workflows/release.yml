@@ -33,7 +33,7 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "Exit code $($p.ExitCode)" }
       - name: Package
         run: |
-          Copy-Item README.md AllTheSpecs
+          Copy-Item README.md, LICENSE AllTheSpecs
           $zip = "AllTheSpecs-$env:GITHUB_REF_NAME-win-x64.zip"
           Compress-Archive AllTheSpecs $zip
           "$((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower())  $zip" | Set-Content "$zip.sha256"
