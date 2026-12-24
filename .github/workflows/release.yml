@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: >
+          dotnet publish src/AllTheSpecs -c Release -r win-x64 --self-contained true
+          -p:Version=$("$env:GITHUB_REF_NAME".TrimStart('v')) -p:DebugType=none -o AllTheSpecs
+      - name: Smoke test
+        run: |
+          $p = Start-Process AllTheSpecs/AllTheSpecs.exe -ArgumentList '--report', 'report.txt' -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw 'The report did not finish' }
+          Get-Content report.txt -TotalCount 12
+          if ($p.ExitCode -ne 0) { throw "Exit code $($p.ExitCode)" }
+      - name: Package
+        run: |
+          Copy-Item README.md AllTheSpecs
+          $zip = "AllTheSpecs-$env:GITHUB_REF_NAME-win-x64.zip"
+          Compress-Archive AllTheSpecs $zip
+          "$((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower())  $zip" | Set-Content "$zip.sha256"
+      - name: Publish
+        run: |
+          $files = Get-Item AllTheSpecs-*.zip, AllTheSpecs-*.zip.sha256
+          gh release create $env:GITHUB_REF_NAME $files --verify-tag --title "All The Specs $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md

@@ -15,6 +15,10 @@
 - **Cảnh báo nhiệt độ** và icon ở khay hệ thống
 - **Công cụ:** đo tốc độ ổ, phân tích dung lượng, quản lý app khởi động, test bàn phím và màn hình
 
+## Tải về
+
+Tải bản mới nhất ở mục [Releases](https://github.com/Hadeverl4/all-the-specs/releases/latest), giải nén rồi mở `AllTheSpecs.exe`.
+
 ## Yêu cầu
 
 - Windows 10/11 64-bit
@@ -26,6 +30,8 @@ Không có quyền admin thì app vẫn chạy, chỉ thiếu các số liệu t
 ## Build
 
 Cần [.NET 10 SDK](https://dotnet.microsoft.com/download). Chạy `build.cmd`, kết quả nằm ở `dist\AllTheSpecs.exe`.
+
+Đẩy một tag dạng `v1.2.3` lên GitHub thì bản phát hành được build và đăng tự động.
 
 Xuất báo cáo từ dòng lệnh:
 
@@ -42,4 +48,6 @@ AllTheSpecs.exe --report bao-cao.txt
 ## Thư viện
 
 - [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0)
-- System.Management (MIT)
+- [DiskInfoToolkit](https://github.com/Blacktempel/DiskInfoToolkit), [RAMSPDToolkit](https://github.com/Blacktempel/RAMSPDToolkit), [BlackSharp](https://github.com/Blacktempel/BlackSharp) (MPL-2.0)
+- [HidSharp](https://software.seekye.com/hidsharp)
+- [.NET](https://dot.net) và System.Management (MIT)
